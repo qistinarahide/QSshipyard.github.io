@@ -1,0 +1,1284 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>QS Shipyard | CMMS</title>
+        <style>
+            :root {
+                font-family: Inter, system-ui, Arial;
+                background: #f3f6fa;
+                color: #16263c;
+            }
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+            }
+            button,
+            input,
+            select,
+            textarea {
+                font: inherit;
+            }
+            button {
+                cursor: pointer;
+                border: 0;
+                border-radius: 8px;
+                padding: 10px 14px;
+                background: #1463c5;
+                color: white;
+            }
+            button.secondary {
+                background: #e9eef6;
+                color: #243c57;
+            }
+            button.danger {
+                background: #fff0f0;
+                color: #a72b38;
+            }
+            .shell {
+                display: flex;
+                min-height: 100vh;
+            }
+            aside {
+                width: 245px;
+                background: #10243e;
+                color: #dbe6f6;
+                padding: 24px 15px;
+                flex-shrink: 0;
+            }
+            aside h2 {
+                color: white;
+                margin: 0 10px 5px;
+            }
+            aside small {
+                display: block;
+                margin: 0 10px 30px;
+                color: #91a8c4;
+            }
+            nav button {
+                display: block;
+                width: 100%;
+                text-align: left;
+                background: transparent;
+                color: #dce7f4;
+                margin: 3px 0;
+            }
+            nav button.active,
+            nav button:hover {
+                background: #24517d;
+            }
+            main {
+                flex: 1;
+                min-width: 0;
+                padding: 26px 32px;
+            }
+            header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 15px;
+                flex-wrap: wrap;
+                margin-bottom: 22px;
+            }
+            h1 {
+                margin: 0;
+                font-size: 26px;
+            }
+            h3 {
+                margin: 0 0 15px;
+            }
+            .muted {
+                color: #6d7d90;
+                font-size: 13px;
+            }
+            .cards {
+                display: grid;
+                grid-template-columns: repeat(4, minmax(140px, 1fr));
+                gap: 15px;
+                margin: 18px 0;
+            }
+            .card,
+            .panel {
+                background: white;
+                border: 1px solid #e3eaf1;
+                border-radius: 12px;
+                padding: 20px;
+                box-shadow: 0 2px 8px #12233b06;
+            }
+            .card strong {
+                font-size: 29px;
+                display: block;
+                margin-top: 10px;
+                color: #0d4c91;
+            }
+            .panel {
+                margin: 18px 0;
+                overflow: auto;
+            }
+            .toolbar {
+                display: flex;
+                gap: 10px;
+                align-items: center;
+                flex-wrap: wrap;
+                margin-bottom: 16px;
+            }
+            input,
+            select,
+            textarea {
+                border: 1px solid #cdd7e4;
+                border-radius: 8px;
+                padding: 10px;
+                background: white;
+                color: #152c45;
+            }
+            input[type="search"] {
+                min-width: 240px;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 14px;
+            }
+            th {
+                text-align: left;
+                background: #f4f7fb;
+                color: #5b6e83;
+            }
+            th,
+            td {
+                padding: 12px;
+                border-bottom: 1px solid #edf1f5;
+                vertical-align: middle;
+            }
+            td button {
+                margin: 2px;
+                padding: 6px 9px;
+                font-size: 12px;
+            }
+            .pill {
+                display: inline-block;
+                border-radius: 20px;
+                background: #e8f1ff;
+                color: #1956a2;
+                padding: 5px 9px;
+                font-size: 12px;
+            }
+            .pill.red {
+                background: #ffeaeb;
+                color: #a32636;
+            }
+            .pill.green {
+                background: #e4f7eb;
+                color: #187744;
+            }
+            .pill.amber {
+                background: #fff3d8;
+                color: #916313;
+            }
+            .formgrid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+            .formgrid label {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+                font-size: 13px;
+                font-weight: 600;
+            }
+            .formgrid label.full {
+                grid-column: 1/-1;
+            }
+            .formgrid input,
+            .formgrid select,
+            .formgrid textarea {
+                width: 100%;
+            }
+            dialog {
+                border: 0;
+                border-radius: 14px;
+                padding: 25px;
+                width: min(620px, 95vw);
+                box-shadow: 0 20px 90px #0005;
+            }
+            dialog::backdrop {
+                background: #0a1b2b8c;
+            }
+            .actions {
+                display: flex;
+                justify-content: flex-end;
+                gap: 10px;
+                margin-top: 20px;
+            }
+            .login {
+                max-width: 450px;
+                margin: 10vh auto;
+                background: white;
+                padding: 30px;
+                border-radius: 14px;
+                box-shadow: 0 12px 50px #12233b20;
+            }
+            .login select {
+                width: 100%;
+                margin: 15px 0;
+            }
+            .notice {
+                background: #fff7e6;
+                padding: 13px;
+                border-radius: 8px;
+                color: #755015;
+                font-size: 13px;
+                margin: 14px 0;
+            }
+            .split {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+            .bar {
+                background: #e7eef7;
+                border-radius: 10px;
+                overflow: hidden;
+                height: 12px;
+            }
+            .bar span {
+                display: block;
+                background: #2473c7;
+                height: 100%;
+            }
+            .hidden {
+                display: none !important;
+            }
+            @media (max-width: 850px) {
+                .shell {
+                    display: block;
+                }
+                aside {
+                    width: 100%;
+                    padding: 15px;
+                }
+                nav {
+                    display: flex;
+                    overflow: auto;
+                }
+                nav button {
+                    white-space: nowrap;
+                }
+                main {
+                    padding: 18px;
+                }
+                .cards {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+                .split {
+                    grid-template-columns: 1fr;
+                }
+            }
+            @media (max-width: 480px) {
+                .cards,
+                .formgrid {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div id="login" class="login">
+            <h1>⚓ QS Shipyard CMMS</h1>
+            <p class="muted">
+                Interactive demonstration · REA-based maintenance management
+            </p>
+            <p>Select a dummy account to test role permissions.</p>
+            <select id="account"></select
+            ><button style="width: 100%" onclick="signIn()">
+                Sign in to demo
+            </button>
+            <div class="notice">
+                Demo only: account selection is not authentication. All data is
+                stored in this browser's localStorage, not on a server.
+            </div>
+        </div>
+        <div id="app" class="shell hidden">
+            <aside>
+                <h2>⚓ QS Shipyard</h2>
+                <small>Maintenance Control Center</small>
+                <nav id="nav"></nav>
+                <div style="margin: 30px 10px; font-size: 12px; color: #9eb6d0">
+                    REA • Resources / Events / Agents<br />Prototype v1.0
+                </div>
+            </aside>
+            <main>
+                <header>
+                    <div>
+                        <h1 id="pageTitle">Dashboard</h1>
+                        <div class="muted" id="subtitle">
+                            Shipyard maintenance operations
+                        </div>
+                    </div>
+                    <div>
+                        <span id="who" class="muted"></span>
+                        <button class="secondary" onclick="logout()">
+                            Switch user
+                        </button>
+                    </div>
+                </header>
+                <div id="content"></div>
+            </main>
+        </div>
+        <dialog id="editor">
+            <h3 id="modalTitle">Edit record</h3>
+            <form id="recordForm">
+                <div id="fields" class="formgrid"></div>
+                <div class="actions">
+                    <button
+                        type="button"
+                        class="secondary"
+                        onclick="editor.close()"
+                    >
+                        Cancel</button
+                    ><button type="submit">Save record</button>
+                </div>
+            </form>
+        </dialog>
+        <script>
+            const USERS = [
+                {
+                    id: "U001",
+                    name: "Aisha Rahman",
+                    role: "Admin",
+                    department: "IT & Systems",
+                },
+                {
+                    id: "U002",
+                    name: "Daniel Tan",
+                    role: "Manager",
+                    department: "Maintenance",
+                },
+                {
+                    id: "U003",
+                    name: "Farid Ismail",
+                    role: "Supervisor",
+                    department: "Mechanical",
+                },
+                {
+                    id: "U004",
+                    name: "Siti Noor",
+                    role: "Technician",
+                    department: "Mechanical",
+                },
+                {
+                    id: "U005",
+                    name: "Kumar Raj",
+                    role: "Storekeeper",
+                    department: "Warehouse",
+                },
+            ];
+            const SEED = {
+                assets: [
+                    {
+                        id: "AST-001",
+                        name: "Gantry Crane GC-01",
+                        category: "Lifting",
+                        location: "Dry Dock A",
+                        condition: "Operational",
+                        criticality: "High",
+                    },
+                    {
+                        id: "AST-002",
+                        name: "Hydraulic Capstan HC-02",
+                        category: "Deck Machinery",
+                        location: "Berth 2",
+                        condition: "Under Maintenance",
+                        criticality: "High",
+                    },
+                    {
+                        id: "AST-003",
+                        name: "Air Compressor AC-04",
+                        category: "Utilities",
+                        location: "Workshop",
+                        condition: "Operational",
+                        criticality: "Medium",
+                    },
+                    {
+                        id: "AST-004",
+                        name: "Fire Pump FP-01",
+                        category: "Safety",
+                        location: "Pump House",
+                        condition: "Inspection Due",
+                        criticality: "High",
+                    },
+                    {
+                        id: "AST-005",
+                        name: "Forklift FL-03",
+                        category: "Transport",
+                        location: "Warehouse",
+                        condition: "Operational",
+                        criticality: "Low",
+                    },
+                ],
+                workorders: [
+                    {
+                        id: "WO-1001",
+                        title: "Inspect crane wire rope",
+                        asset: "AST-001",
+                        type: "Preventive",
+                        priority: "High",
+                        status: "In Progress",
+                        assignee: "U004",
+                        due: "2026-11-21",
+                        hours: "3",
+                        cost: "350",
+                    },
+                    {
+                        id: "WO-1002",
+                        title: "Repair capstan hydraulic return",
+                        asset: "AST-002",
+                        type: "Corrective",
+                        priority: "Critical",
+                        status: "Open",
+                        assignee: "U004",
+                        due: "2026-11-20",
+                        hours: "6",
+                        cost: "1200",
+                    },
+                    {
+                        id: "WO-1003",
+                        title: "Compressor oil replacement",
+                        asset: "AST-003",
+                        type: "Preventive",
+                        priority: "Medium",
+                        status: "Completed",
+                        assignee: "U004",
+                        due: "2026-11-15",
+                        hours: "2",
+                        cost: "180",
+                    },
+                    {
+                        id: "WO-1004",
+                        title: "Fire pump performance test",
+                        asset: "AST-004",
+                        type: "Inspection",
+                        priority: "High",
+                        status: "Pending Approval",
+                        assignee: "U004",
+                        due: "2026-11-22",
+                        hours: "2",
+                        cost: "90",
+                    },
+                ],
+                inventory: [
+                    {
+                        id: "SP-001",
+                        name: "Hydraulic Hose 1/2 inch",
+                        unit: "pcs",
+                        quantity: "6",
+                        minimum: "4",
+                        unitCost: "145",
+                        location: "Rack A2",
+                    },
+                    {
+                        id: "SP-002",
+                        name: "Wire Rope 20 mm",
+                        unit: "m",
+                        quantity: "18",
+                        minimum: "25",
+                        unitCost: "75",
+                        location: "Rack B1",
+                    },
+                    {
+                        id: "SP-003",
+                        name: "Hydraulic Oil ISO VG 46",
+                        unit: "L",
+                        quantity: "65",
+                        minimum: "30",
+                        unitCost: "18",
+                        location: "Store C",
+                    },
+                    {
+                        id: "SP-004",
+                        name: "Oil Filter OF-22",
+                        unit: "pcs",
+                        quantity: "3",
+                        minimum: "5",
+                        unitCost: "65",
+                        location: "Rack A4",
+                    },
+                ],
+                schedules: [
+                    {
+                        id: "PM-001",
+                        task: "Monthly crane inspection",
+                        asset: "AST-001",
+                        frequency: "Monthly",
+                        nextDue: "2026-12-01",
+                        owner: "U003",
+                    },
+                    {
+                        id: "PM-002",
+                        task: "Weekly capstan lubrication",
+                        asset: "AST-002",
+                        frequency: "Weekly",
+                        nextDue: "2026-11-23",
+                        owner: "U003",
+                    },
+                    {
+                        id: "PM-003",
+                        task: "Quarterly fire pump test",
+                        asset: "AST-004",
+                        frequency: "Quarterly",
+                        nextDue: "2026-12-15",
+                        owner: "U003",
+                    },
+                ],
+                transactions: [
+                    {
+                        id: "TX-001",
+                        resource: "SP-001",
+                        event: "Issue",
+                        quantity: "2",
+                        workorder: "WO-1002",
+                        agent: "U005",
+                        date: "2026-11-18",
+                    },
+                    {
+                        id: "TX-002",
+                        resource: "SP-003",
+                        event: "Receipt",
+                        quantity: "20",
+                        workorder: "",
+                        agent: "U005",
+                        date: "2026-11-17",
+                    },
+                ],
+                users: USERS.map((u) => ({ ...u })),
+                audit: [],
+            };
+            const CONFIG = {
+                assets: {
+                    title: "Asset Registry",
+                    icon: "⚙️",
+                    fields: {
+                        id: "text",
+                        name: "text",
+                        category: "text",
+                        location: "text",
+                        condition: [
+                            "Operational",
+                            "Under Maintenance",
+                            "Inspection Due",
+                            "Out of Service",
+                        ],
+                        criticality: ["Low", "Medium", "High"],
+                    },
+                },
+                workorders: {
+                    title: "Work Orders",
+                    icon: "🛠️",
+                    fields: {
+                        id: "text",
+                        title: "text",
+                        asset: "asset",
+                        type: ["Corrective", "Preventive", "Inspection"],
+                        priority: ["Low", "Medium", "High", "Critical"],
+                        status: [
+                            "Open",
+                            "In Progress",
+                            "Pending Approval",
+                            "Completed",
+                            "Closed",
+                        ],
+                        assignee: "user",
+                        due: "date",
+                        hours: "number",
+                        cost: "number",
+                    },
+                },
+                schedules: {
+                    title: "Preventive Maintenance",
+                    icon: "📅",
+                    fields: {
+                        id: "text",
+                        task: "text",
+                        asset: "asset",
+                        frequency: [
+                            "Daily",
+                            "Weekly",
+                            "Monthly",
+                            "Quarterly",
+                            "Yearly",
+                        ],
+                        nextDue: "date",
+                        owner: "user",
+                    },
+                },
+                inventory: {
+                    title: "Spare Parts Inventory",
+                    icon: "📦",
+                    fields: {
+                        id: "text",
+                        name: "text",
+                        unit: "text",
+                        quantity: "number",
+                        minimum: "number",
+                        unitCost: "number",
+                        location: "text",
+                    },
+                },
+                transactions: {
+                    title: "REA Stock Events",
+                    icon: "🔄",
+                    fields: {
+                        id: "text",
+                        resource: "part",
+                        event: ["Issue", "Receipt", "Adjustment"],
+                        quantity: "number",
+                        workorder: "workorder",
+                        agent: "user",
+                        date: "date",
+                    },
+                },
+                users: {
+                    title: "Users & Roles",
+                    icon: "👥",
+                    fields: {
+                        id: "text",
+                        name: "text",
+                        role: [
+                            "Admin",
+                            "Manager",
+                            "Supervisor",
+                            "Technician",
+                            "Storekeeper",
+                        ],
+                        department: "text",
+                    },
+                },
+            };
+            const PERMS = {
+                Admin: {
+                    assets: "crud",
+                    workorders: "crud",
+                    schedules: "crud",
+                    inventory: "crud",
+                    transactions: "crud",
+                    users: "crud",
+                    audit: "r",
+                },
+                Manager: {
+                    assets: "ru",
+                    workorders: "cru",
+                    schedules: "cru",
+                    inventory: "r",
+                    transactions: "r",
+                    users: "r",
+                    audit: "r",
+                },
+                Supervisor: {
+                    assets: "r",
+                    workorders: "cru",
+                    schedules: "cru",
+                    inventory: "r",
+                    transactions: "cr",
+                    users: "r",
+                    audit: "",
+                },
+                Technician: {
+                    assets: "r",
+                    workorders: "ru",
+                    schedules: "r",
+                    inventory: "r",
+                    transactions: "r",
+                    users: "",
+                    audit: "",
+                },
+                Storekeeper: {
+                    assets: "r",
+                    workorders: "r",
+                    schedules: "",
+                    inventory: "cru",
+                    transactions: "cr",
+                    users: "",
+                    audit: "",
+                },
+            };
+            let data,
+                me,
+                page = "dashboard",
+                editing = -1;
+            function load() {
+                try {
+                    data =
+                        JSON.parse(localStorage.getItem("qs_cmms_v1")) ||
+                        structuredClone(SEED);
+                } catch {
+                    data = structuredClone(SEED);
+                }
+            }
+            function save() {
+                localStorage.setItem("qs_cmms_v1", JSON.stringify(data));
+            }
+            function esc(v) {
+                return String(v ?? "").replace(
+                    /[&<>"']/g,
+                    (c) =>
+                        ({
+                            "&": "&amp;",
+                            "<": "&lt;",
+                            ">": "&gt;",
+                            '"': "&quot;",
+                            "'": "&#39;",
+                        })[c],
+                );
+            }
+            function can(mod, action) {
+                return (PERMS[me.role]?.[mod] || "").includes(action);
+            }
+            function log(action, module, id) {
+                data.audit.unshift({
+                    at: new Date().toLocaleString(),
+                    user: me.name,
+                    action,
+                    module,
+                    record: id,
+                });
+                save();
+            }
+            function init() {
+                load();
+                account.innerHTML = USERS.map(
+                    (u) =>
+                        `<option value="${u.id}">${esc(u.name)} — ${u.role}</option>`,
+                ).join("");
+            }
+            function signIn() {
+                me =
+                    data.users.find((u) => u.id === account.value) ||
+                    USERS.find((u) => u.id === account.value);
+                login.classList.add("hidden");
+                app.classList.remove("hidden");
+                page = "dashboard";
+                render();
+            }
+            function logout() {
+                app.classList.add("hidden");
+                login.classList.remove("hidden");
+                init();
+            }
+            function navigate(p) {
+                page = p;
+                render();
+            }
+            function render() {
+                who.textContent = me.name + " · " + me.role;
+                const tabs = [
+                    ["dashboard", "▦ Dashboard"],
+                    ...Object.entries(CONFIG)
+                        .filter(([k]) => can(k, "r"))
+                        .map(([k, v]) => [k, v.icon + " " + v.title]),
+                    ["rea", "🔗 REA Model"],
+                    ["reports", "📊 Reports"],
+                    ...(can("audit", "r") ? [["audit", "🕘 Audit Log"]] : []),
+                    ["settings", "⚙ Settings"],
+                ];
+                nav.innerHTML = tabs
+                    .map(
+                        ([k, t]) =>
+                            `<button class="${page === k ? "active" : ""}" onclick="navigate('${k}')">${t}</button>`,
+                    )
+                    .join("");
+                pageTitle.textContent =
+                    page === "dashboard"
+                        ? "Maintenance Dashboard"
+                        : page === "rea"
+                          ? "REA Data Model"
+                          : page === "reports"
+                            ? "Maintenance Reports"
+                            : page === "audit"
+                              ? "Audit Log"
+                              : page === "settings"
+                                ? "System Settings"
+                                : CONFIG[page]?.title || "QS Shipyard";
+                subtitle.textContent =
+                    "QS Shipyard · " +
+                    new Date().toLocaleDateString("en-MY", {
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric",
+                    });
+                content.innerHTML =
+                    page === "dashboard"
+                        ? dashboard()
+                        : page === "rea"
+                          ? rea()
+                          : page === "reports"
+                            ? reports()
+                            : page === "settings"
+                              ? settings()
+                              : page === "audit"
+                                ? auditView()
+                                : CONFIG[page]
+                                  ? moduleView(page)
+                                  : "";
+            }
+            function dashboard() {
+                let open = data.workorders.filter(
+                        (w) => !["Completed", "Closed"].includes(w.status),
+                    ).length,
+                    low = data.inventory.filter(
+                        (i) => +i.quantity < +i.minimum,
+                    ).length;
+                return (
+                    `<div class="cards">` +
+                    `<div class="card">Registered Assets<strong>${data.assets.length}</strong><span class="muted">Shipyard equipment</span></div>` +
+                    `<div class="card">Active Work Orders<strong>${open}</strong><span class="muted">Awaiting completion</span></div>` +
+                    `<div class="card">Scheduled PM Tasks<strong>${data.schedules.length}</strong><span class="muted">Preventive activities</span></div>` +
+                    `<div class="card">Low Stock Alerts<strong>${low}</strong><span class="muted">Below reorder level</span></div>` +
+                    `</div>` +
+                    `<div class="split">` +
+                    `<div class="panel"><h3>Work Order Status</h3>` +
+                    `${[
+                        "Open",
+                        "In Progress",
+                        "Pending Approval",
+                        "Completed",
+                        "Closed",
+                    ]
+                        .map((s) => {
+                            let n = data.workorders.filter(
+                                (w) => w.status === s,
+                            ).length;
+                            const width = data.workorders.length
+                                ? (100 * n) / data.workorders.length
+                                : 0;
+                            return (
+                                `<p>${esc(s)} <b style="float:right">${n}</b></p>` +
+                                `<div class="bar"><span style="width:${width}%"></span></div>`
+                            );
+                        })
+                        .join("")}` +
+                    `</div>` +
+                    `<div class="panel"><h3>Maintenance Priorities</h3>` +
+                    `${data.workorders
+                        .filter((w) => w.status !== "Completed")
+                        .slice(0, 5)
+                        .map((w) => {
+                            const colour =
+                                w.priority === "Critical"
+                                    ? "red"
+                                    : w.priority === "High"
+                                      ? "amber"
+                                      : "";
+                            return (
+                                `<p><span class="pill ${colour}">${esc(w.priority)}</span> ` +
+                                `${esc(w.title)}<br><span class="muted">${esc(w.id)} · ${esc(w.due)}</span></p>`
+                            );
+                        })
+                        .join("")}` +
+                    `</div></div>` +
+                    `<div class="panel"><h3>Quick Actions</h3>` +
+                    `${can("workorders", "c") ? "<button onclick=\"openForm('workorders')\">+ New Work Order</button> " : ""}` +
+                    `${can("assets", "c") ? "<button onclick=\"openForm('assets')\">+ Register Asset</button> " : ""}` +
+                    `<button class="secondary" onclick="navigate('reports')">View Reports</button>` +
+                    `</div>`
+                );
+            }
+            function display(k, v) {
+                if (["asset"].includes(CONFIG[page]?.fields[k]))
+                    return esc(data.assets.find((a) => a.id === v)?.name || v);
+                if (["assignee", "owner", "agent"].includes(k))
+                    return esc(data.users.find((u) => u.id === v)?.name || v);
+                if (k === "resource")
+                    return esc(
+                        data.inventory.find((i) => i.id === v)?.name || v,
+                    );
+                if (["status", "priority", "condition"].includes(k)) {
+                    const pillClass = ["Critical", "Out of Service"].includes(v)
+                        ? "red"
+                        : [
+                                "High",
+                                "Inspection Due",
+                                "Pending Approval",
+                            ].includes(v)
+                          ? "amber"
+                          : ["Completed", "Operational"].includes(v)
+                            ? "green"
+                            : "";
+                    return `<span class="pill ${pillClass}">${esc(v)}</span>`;
+                }
+                return esc(v);
+            }
+            function moduleView(mod) {
+                if (!can(mod, "r")) return "<p>Access denied.</p>";
+                let cfg = CONFIG[mod],
+                    rows = data[mod],
+                    keys = Object.keys(cfg.fields);
+                const headers = keys
+                    .map((k) => `<th>${esc(k.replace(/([A-Z])/g, " $1"))}</th>`)
+                    .join("");
+                const body = rows
+                    .map((r, i) => {
+                        const cells = keys
+                            .map((k) => `<td>${display(k, r[k])}</td>`)
+                            .join("");
+                        const editButton = can(mod, "u")
+                            ? `<button class="secondary" onclick="openForm('${mod}',${i})">Edit</button>`
+                            : "";
+                        const deleteButton = can(mod, "d")
+                            ? `<button class="danger" onclick="removeRecord('${mod}',${i})">Delete</button>`
+                            : "";
+                        return `<tr>${cells}<td>${editButton}${deleteButton}</td></tr>`;
+                    })
+                    .join("");
+                const addButton = can(mod, "c")
+                    ? `<button onclick="openForm('${mod}')">+ Add Record</button>`
+                    : "";
+                return (
+                    `<div class="panel"><div class="toolbar">` +
+                    `<input type="search" placeholder="Search records..." oninput="filterRows(this.value)">` +
+                    addButton +
+                    `<button class="secondary" onclick="exportCSV('${mod}')">Export CSV</button>` +
+                    `<span class="muted">${rows.length} records</span></div>` +
+                    `<table id="records"><thead><tr>${headers}<th>Actions</th></tr></thead>` +
+                    `<tbody>${body}</tbody></table></div>`
+                );
+            }
+            function filterRows(q) {
+                document
+                    .querySelectorAll("#records tbody tr")
+                    .forEach(
+                        (tr) =>
+                            (tr.style.display = tr.textContent
+                                .toLowerCase()
+                                .includes(q.toLowerCase())
+                                ? ""
+                                : "none"),
+                    );
+            }
+            function openForm(mod, index = -1) {
+                if (!can(mod, index < 0 ? "c" : "u"))
+                    return alert("Permission denied");
+                page = mod;
+                editing = index;
+                let cfg = CONFIG[mod],
+                    record = index < 0 ? {} : data[mod][index];
+                modalTitle.textContent =
+                    (index < 0 ? "Create " : "Edit ") + cfg.title;
+                fields.innerHTML = Object.entries(cfg.fields)
+                    .map(([k, type]) => {
+                        let choices = Array.isArray(type)
+                            ? type
+                            : type === "asset"
+                              ? data.assets.map((a) => [a.id, a.name])
+                              : type === "user"
+                                ? data.users.map((u) => [u.id, u.name])
+                                : type === "part"
+                                  ? data.inventory.map((p) => [p.id, p.name])
+                                  : type === "workorder"
+                                    ? [
+                                          ["", "None"],
+                                          ...data.workorders.map((w) => [
+                                              w.id,
+                                              w.id,
+                                          ]),
+                                      ]
+                                    : null;
+                        let control;
+                        if (choices) {
+                            control = `<select name="${k}" required>${choices
+                                .map((c) => {
+                                    let [v, label] = Array.isArray(c)
+                                        ? c
+                                        : [c, c];
+                                    const selected =
+                                        record[k] === v ? "selected" : "";
+                                    return `<option value="${esc(v)}" ${selected}>${esc(label)}</option>`;
+                                })
+                                .join("")}</select>`;
+                        } else {
+                            const inputType =
+                                type === "number"
+                                    ? "number"
+                                    : type === "date"
+                                      ? "date"
+                                      : "text";
+                            const step = type === "number" ? 'step="any"' : "";
+                            control = `<input name="${k}" type="${inputType}" ${step} value="${esc(record[k] ?? "")}" required>`;
+                        }
+                        return `<label>${esc(k.replace(/([A-Z])/g, " $1"))}${control}</label>`;
+                    })
+                    .join("");
+                recordForm.onsubmit = (e) => {
+                    e.preventDefault();
+                    const obj = Object.fromEntries(new FormData(recordForm));
+                    if (index < 0 && data[mod].some((r) => r.id === obj.id))
+                        return alert("ID already exists");
+                    if (
+                        index >= 0 &&
+                        data[mod].some((r, i) => i !== index && r.id === obj.id)
+                    )
+                        return alert("ID already exists");
+                    if (mod === "transactions") {
+                        if (!applyStock(obj, index)) return;
+                    }
+                    if (mod === "workorders" && me.role === "Technician") {
+                        let original = data.workorders[index];
+                        if (!original || original.assignee !== me.id)
+                            return alert(
+                                "You can only update your assigned work orders",
+                            );
+                        if (
+                            Object.keys(obj).some(
+                                (k) =>
+                                    !["status", "hours", "cost"].includes(k) &&
+                                    obj[k] !== original[k],
+                            )
+                        )
+                            return alert(
+                                "Technicians may only change status, hours and cost",
+                            );
+                        if (["Pending Approval", "Closed"].includes(obj.status))
+                            return alert("Supervisor approval is required");
+                    }
+                    if (index < 0) data[mod].push(obj);
+                    else data[mod][index] = obj;
+                    log(index < 0 ? "CREATE" : "UPDATE", mod, obj.id);
+                    editor.close();
+                    render();
+                };
+                editor.showModal();
+            }
+            function applyStock(obj, index) {
+                if (index >= 0) {
+                    alert(
+                        "Stock events are immutable in this demo. Create a compensating transaction instead.",
+                    );
+                    return false;
+                }
+                let part = data.inventory.find((p) => p.id === obj.resource);
+                if (!part) return alert("Part not found"), false;
+                let n = +obj.quantity;
+                if (!Number.isFinite(n) || n <= 0)
+                    return alert("Enter a positive quantity"), false;
+                if (obj.event === "Issue" && +part.quantity < n)
+                    return alert("Insufficient stock"), false;
+                if (obj.event === "Adjustment") {
+                    alert(
+                        "Use Receipt or Issue for this demo; adjustment needs a signed quantity workflow.",
+                    );
+                    return false;
+                }
+                part.quantity = String(
+                    +part.quantity + (obj.event === "Receipt" ? n : -n),
+                );
+                return true;
+            }
+            function removeRecord(mod, index) {
+                if (!can(mod, "d")) return;
+                if (mod === "transactions")
+                    return alert(
+                        "REA events are immutable; reverse with another event",
+                    );
+                let item = data[mod][index];
+                if (
+                    mod === "assets" &&
+                    (data.workorders.some((w) => w.asset === item.id) ||
+                        data.schedules.some((s) => s.asset === item.id))
+                )
+                    return alert("Asset is referenced by maintenance records");
+                if (
+                    mod === "inventory" &&
+                    data.transactions.some((t) => t.resource === item.id)
+                )
+                    return alert("Part has linked stock events");
+                if (
+                    mod === "users" &&
+                    (data.workorders.some((w) => w.assignee === item.id) ||
+                        data.transactions.some((t) => t.agent === item.id))
+                )
+                    return alert("User is referenced by records");
+                if (confirm("Delete " + item.id + "?")) {
+                    data[mod].splice(index, 1);
+                    log("DELETE", mod, item.id);
+                    render();
+                }
+            }
+            function exportCSV(mod) {
+                let rows = data[mod],
+                    keys = Object.keys(CONFIG[mod].fields),
+                    csv = [
+                        keys,
+                        ...rows.map((r) => keys.map((k) => r[k] ?? "")),
+                    ]
+                        .map((r) =>
+                            r
+                                .map(
+                                    (v) =>
+                                        '"' +
+                                        String(v).replace(/"/g, '""') +
+                                        '"',
+                                )
+                                .join(","),
+                        )
+                        .join("\r\n");
+                let a = document.createElement("a");
+                a.href = URL.createObjectURL(
+                    new Blob([csv], { type: "text/csv" }),
+                );
+                a.download = "qs_" + mod + ".csv";
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+            }
+            function rea() {
+                const eventRows = data.transactions
+                    .map((t) => {
+                        const resourceName =
+                            data.inventory.find((p) => p.id === t.resource)
+                                ?.name || t.resource;
+                        const agentName =
+                            data.users.find((u) => u.id === t.agent)?.name ||
+                            t.agent;
+                        return (
+                            `<tr><td>${esc(t.event)} ${esc(t.quantity)}</td>` +
+                            `<td>${esc(resourceName)}</td>` +
+                            `<td>${esc(agentName)}</td>` +
+                            `<td>${esc(t.workorder || "General inventory")}</td></tr>`
+                        );
+                    })
+                    .join("");
+                return (
+                    `<div class="cards">` +
+                    `<div class="card"><h3>Resources</h3>` +
+                    `<strong>${data.assets.length + data.inventory.length}</strong>` +
+                    `<span class="muted">Equipment and spare parts</span></div>` +
+                    `<div class="card"><h3>Events</h3>` +
+                    `<strong>${data.workorders.length + data.transactions.length}</strong>` +
+                    `<span class="muted">Maintenance and stock movements</span></div>` +
+                    `<div class="card"><h3>Agents</h3>` +
+                    `<strong>${data.users.length}</strong>` +
+                    `<span class="muted">Personnel and accountable roles</span></div>` +
+                    `</div>` +
+                    `<div class="panel"><h3>REA Relationship Map</h3>` +
+                    `<p><b>RESOURCE</b> Asset / Spare Part → <b>EVENT</b> Work Order / Stock Issue → ` +
+                    `<b>AGENT</b> Assigned Technician / Storekeeper</p>` +
+                    `<p class="muted">Asset.id → WorkOrder.asset; WorkOrder.assignee → User.id; ` +
+                    `StockTransaction.resource → Inventory.id; StockTransaction.agent → User.id; ` +
+                    `StockTransaction.workorder → WorkOrder.id.</p>` +
+                    `<h3>Example linked events</h3>` +
+                    `<table><tr><th>Event</th><th>Resource</th><th>Agent</th>` +
+                    `<th>Maintenance reference</th></tr>${eventRows}</table></div>` +
+                    `<div class="notice">Conceptual REA model: this demo maps maintenance ` +
+                    `consumption and execution events, not a complete accounting REA ` +
+                    `implementation. A production system should add event timestamps, ` +
+                    `immutable ledgers, approvals and dual-agent accountability.</div>`
+                );
+            }
+            function reports() {
+                let total = data.workorders.reduce(
+                        (s, w) => s + (+w.cost || 0),
+                        0,
+                    ),
+                    done = data.workorders.filter((w) =>
+                        ["Completed", "Closed"].includes(w.status),
+                    ).length;
+                const completionRate = data.workorders.length
+                    ? Math.round((done / data.workorders.length) * 100)
+                    : 0;
+                const criticalAssets = data.assets.filter(
+                    (a) => a.criticality === "High",
+                ).length;
+                const lowStockItems = data.inventory.filter(
+                    (i) => +i.quantity < +i.minimum,
+                ).length;
+                const assetRows = data.assets
+                    .map((a) => {
+                        const workOrders = data.workorders.filter(
+                            (w) => w.asset === a.id,
+                        );
+                        const cost = workOrders
+                            .reduce((sum, x) => sum + (+x.cost || 0), 0)
+                            .toLocaleString();
+                        return (
+                            `<tr><td>${esc(a.name)}</td>` +
+                            `<td>${workOrders.length}</td>` +
+                            `<td>RM ${cost}</td></tr>`
+                        );
+                    })
+                    .join("");
+                return (
+                    `<div class="cards">` +
+                    `<div class="card">Recorded Maintenance Cost` +
+                    `<strong>RM ${total.toLocaleString()}</strong></div>` +
+                    `<div class="card">Completion Rate<strong>${completionRate}%</strong></div>` +
+                    `<div class="card">Critical Assets<strong>${criticalAssets}</strong></div>` +
+                    `<div class="card">Low Stock Items<strong>${lowStockItems}</strong></div>` +
+                    `</div>` +
+                    `<div class="panel"><h3>Maintenance by Asset</h3>` +
+                    `<table><tr><th>Asset</th><th>Work Orders</th><th>Recorded Cost</th></tr>` +
+                    `${assetRows}</table></div>` +
+                    `<p class="muted">Values are illustrative dummy data, not actual QS Shipyard performance.</p>`
+                );
+            }
+            function auditView() {
+                const auditRows = data.audit
+                    .map((a) => {
+                        const cells = [
+                            "at",
+                            "user",
+                            "action",
+                            "module",
+                            "record",
+                        ]
+                            .map((k) => `<td>${esc(a[k])}</td>`)
+                            .join("");
+                        return `<tr>${cells}</tr>`;
+                    })
+                    .join("");
+                return (
+                    `<div class="panel"><table><tr><th>Time</th><th>User</th>` +
+                    `<th>Action</th><th>Module</th><th>Record</th></tr>` +
+                    `${auditRows}</table></div>`
+                );
+            }
+            function settings() {
+                const permissionHeaders = Object.keys(CONFIG)
+                    .map((k) => `<th>${esc(k)}</th>`)
+                    .join("");
+                const permissionRows = Object.entries(PERMS)
+                    .map(([role, p]) => {
+                        const cells = Object.keys(CONFIG)
+                            .map(
+                                (k) =>
+                                    `<td>${esc((p[k] || "—").toUpperCase())}</td>`,
+                            )
+                            .join("");
+                        return `<tr><td><b>${role}</b></td>${cells}</tr>`;
+                    })
+                    .join("");
+                return (
+                    `<div class="panel"><h3>RBAC Permission Matrix</h3><table>` +
+                    `<tr><th>Role</th>${permissionHeaders}</tr>${permissionRows}</table>` +
+                    `<p class="muted">C = Create · R = Read · U = Update · D = Delete. ` +
+                    `This is a demonstration of UI permissions, not secure authorization.</p></div>` +
+                    `<div class="panel"><h3>Demo Data Controls</h3>` +
+                    `<p class="muted">Reset all edited records and audit entries to the original example dataset.</p>` +
+                    `<button class="danger" onclick="resetDemo()">Reset demo data</button></div>` +
+                    `<div class="notice">For production, enforce permissions on every Laravel route, ` +
+                    `controller, policy and API endpoint. Use server-side authentication, ` +
+                    `PostgreSQL transactions, audit trails and soft deletion.</div>`
+                );
+            }
+            function resetDemo() {
+                if (confirm("Reset all demo records?")) {
+                    data = structuredClone(SEED);
+                    save();
+                    render();
+                }
+            }
+            init();
+        </script>
+    </body>
+</html>
